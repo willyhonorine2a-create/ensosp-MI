@@ -7,7 +7,7 @@ for(const file of ['data.json','style.css','app.js','photos/fpt-18-profil-1.jpeg
 for(const file of readdirSync(new URL('dist/inventaire/photos/',import.meta.url))) {
  if(/^[a-z0-9-]+\.jpeg$/.test(file))routes['/inventaire/photos/'+file]='inventaire/photos/'+file;
 }
-routes['/src/theme.css']='src/theme.css';routes['/src/store.css']='src/store.css';
+routes['/src/theme.css']='src/theme.css';routes['/src/store.css']='src/store.css';routes['/src/guides.css']='src/guides.css';
 for(const folder of ['signalement','signalements']) {
  routes['/'+folder] = folder+'/index.html';routes['/'+folder+'/'] = folder+'/index.html';
  routes['/'+folder+'/app.js'] = folder+'/app.js';

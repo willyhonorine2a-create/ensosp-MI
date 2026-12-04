@@ -7,6 +7,7 @@ await copyFile('index.html','dist/index.html');
 await copyFile('src/style.css','dist/src/style.css');
 await copyFile('src/theme.css','dist/src/theme.css');
 await copyFile('src/store.css','dist/src/store.css');
+await copyFile('src/guides.css','dist/src/guides.css');
 await build({entryPoints:['src/app.js'],bundle:true,format:'esm',target:'es2022',outfile:'dist/src/app.js',minify:true});
 await build({entryPoints:['src/inventory-app.js'],bundle:true,format:'esm',target:'es2022',outfile:'dist/inventaire/app.js',minify:true});
 await build({entryPoints:['src/report-app.js'],bundle:true,format:'esm',target:'es2022',outfile:'dist/signalement/app.js',minify:true});

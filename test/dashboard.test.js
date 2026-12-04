@@ -51,3 +51,12 @@ test('la recherche combine plusieurs mots dans un ordre libre, sans accents, san
  assert.equal(dashboard({search:'antari camera'}).references.length,0);
  const byCode=dashboard({search:'T45 tuyau'});assert.equal(byCode.units,15);assert.equal(byCode.references.length,1);
 });
+test('la liste complète est triée en français avant pagination, avec accents, casse et nombres naturels',()=>{
+ const source=Array.from({length:55},(_,i)=>({id:String(i),name:`Équipement ${55-i}`,category:'TUY',stock:1,minimum:0}));
+ source.push({id:'alpha',name:'alpha',category:'TUY',stock:1,minimum:0},{id:'z',name:'Zèbre',category:'TUY',stock:1,minimum:0});
+ const before=source.map(i=>i.name),data=buildDashboard(source,categories,[],{});
+ assert.equal(data.references[0].name,'alpha');assert.equal(data.references[1].name,'Équipement 1');
+ assert.equal(data.references[10].name,'Équipement 10');assert.equal(data.references.at(-1).name,'Zèbre');
+ assert.equal(data.references[26].name,'Équipement 26');assert.equal(data.units,57);assert.deepEqual(source.map(i=>i.name),before);
+ const filtered=buildDashboard(source,categories,[],{search:'equipement'});assert.equal(filtered.references[0].name,'Équipement 1');assert.equal(filtered.references.at(-1).name,'Équipement 55');
+});

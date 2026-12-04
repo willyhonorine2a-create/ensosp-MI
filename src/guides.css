@@ -1,0 +1,86 @@
+/* Direction visuelle inspirée de la capture Guides AP ENSOSP fournie. */
+:root {
+ --ink:#182456;--navy:#182456;--muted:#4e607d;--line:#cbd5e6;
+ --canvas:#f7f9fc;--soft:#eef2f8;--brand:#182456;--brand-hover:#24366f;
+}
+body{background:var(--canvas)}
+button,.sheet-link{border-radius:8px;box-shadow:none;background:var(--brand)}
+button:hover,.sheet-link:hover{background:var(--brand-hover)}
+button.secondary,.secondary,.public-inventory-link{border-color:var(--line);border-radius:8px;box-shadow:none}
+button.danger,button.danger-outline{background:#fff3f3;color:#a51f30}
+.panel:not(#reportReceipt),.filter-panel,.insight-panel,.account-card{border-color:var(--line);border-radius:10px;box-shadow:none}
+input:not([type=checkbox]),select,textarea{border-color:var(--line);border-radius:7px;background:#fff}
+.eyebrow{color:var(--muted);letter-spacing:.8px;font-size:10px}
+header{background:#fff;border-bottom:1px solid var(--line);min-height:64px}
+.public-inventory header{padding-block:14px}
+.public-inventory main{max-width:1200px}
+.fleet-intro{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0 24px;margin-top:0}
+.public-inventory .fleet-intro h1{font-size:clamp(28px,3vw,40px);line-height:1.2;letter-spacing:-.7px}
+.public-path{border-radius:9px;box-shadow:none;border-color:var(--line)}
+.public-path-report{border-color:#e4b7bf}
+.center-card,.vehicle-card,.compartment{border-radius:10px;box-shadow:none}
+.center-card:not([data-cs-center]){background:#fff;border-color:var(--line)}
+.center-card:not([data-cs-center]) .center-name{color:var(--navy)}
+.compartment h3{background:var(--navy);color:#fff}
+.sheet-heading{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.reporting main>h1,.reporting #reportIntro h1{font-size:clamp(28px,3vw,38px)}
+.report-admin .report-card{border-color:var(--line);border-radius:10px}
+#sendReport{background:#c72c3b}#sendReport:hover{background:#ac2030}
+/* The green acknowledgement and individual centre palettes remain authoritative. */
+#reportReceipt .eyebrow{color:#215c3d}
+
+/* Magasin : page centrée et navigation segmentée, sans colonne latérale. */
+body.store-app main,body.store-app.dashboard-ready main{margin:0 auto;width:100%;max-width:1248px;padding:24px 24px 48px}
+body.store-app header,body.store-app.dashboard-ready header{margin-left:0;min-height:64px;padding:12px max(24px,calc((100vw - 1200px)/2));gap:16px;flex-wrap:wrap}
+body.store-app header>.brand,body.store-app.dashboard-ready header>.brand{display:flex;align-items:center;gap:10px;font-size:17px}
+body.store-app header>.brand small{font-size:9px}
+body.store-app .header-context{display:none}
+body.store-app .session{margin-left:auto;font-size:12px}
+body.store-app .store-intro{padding:8px 0 20px;margin:0 0 16px;gap:16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.store-app .store-title .overview-emblem{width:64px;height:64px;display:block}
+.store-app .store-title h1{font-size:30px;font-weight:800;letter-spacing:-.7px}
+.store-app .store-title p{font-size:13px}
+.store-app .store-title .eyebrow{font-size:10px}
+.store-app .intro-actions>*{border-radius:7px;min-height:42px;font-size:12px}
+body.store-app .store-nav,body.store-app.dashboard-ready .store-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:sticky;top:0;z-index:4;padding:4px;gap:4px;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:10px;backdrop-filter:none}
+body.store-app:not(.is-admin) .store-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.store-app .store-nav a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 8px;border:1px solid var(--line);border-radius:7px;color:var(--navy);font-size:12px;font-weight:650;line-height:1.4;text-decoration:none}
+body.store-app .store-nav a .icon{width:18px;height:18px;flex-shrink:0}
+body.store-app .store-nav a:hover{background:var(--soft)}
+body.store-app .store-nav a[aria-current=location]{background:var(--navy);border-color:var(--navy);color:#fff}
+.store-app .section-heading .eyebrow{display:none}
+.store-app .section-heading h2{font-size:18px;margin:0}
+.store-app .stats{gap:10px;margin:12px 0}
+.store-app .stats .kpi-card{padding:14px 16px;border-radius:9px;border-color:var(--line);min-height:120px;box-shadow:none}
+.store-app .stats .kpi-heading>span{font-size:12px;color:var(--muted)}
+.store-app .stats .kpi-card strong{font-size:28px;margin:6px 0 2px;color:var(--navy)}
+.store-app .stats .kpi-icon,.store-app .stats .featured .kpi-icon{background:var(--soft);color:var(--navy)}
+.store-app .kpi-link{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.store-app .location-overview{gap:10px;margin-bottom:20px}
+.store-app .location-shortcut{border-radius:8px;min-height:68px;padding:12px 14px}
+.store-app .location-shortcut[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
+.store-app .location-shortcut[aria-pressed=true] small,.store-app .location-shortcut[aria-pressed=true] strong{color:#fff}
+.store-app .inventory-panel{padding:0 16px 20px;border-radius:11px;border-color:var(--line);overflow:visible}
+.store-app .inventory-panel>.toolbar{margin:0 -16px 16px;padding:14px 16px;background:var(--navy);border-radius:10px 10px 0 0;color:#fff;gap:10px;flex-wrap:wrap}
+.store-app .inventory-heading{gap:10px}
+.store-app .inventory-heading h2{font-size:19px;color:#fff}
+.store-app .inventory-heading .section-icon{color:#fff;background:transparent}
+.store-app .inventory-heading .result-count{background:#fff;color:var(--navy);font-size:11px}
+.sort-label{font-size:11px;color:#e0e6f4;font-weight:400}
+.store-app .inventory-panel .toolbar #refresh{background:#fff;color:var(--navy);min-height:40px}
+.store-app .store-search{padding:16px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.store-app .search-field{border-color:#a9bad3;border-radius:7px}
+.store-app #inventoryTable th{background:#eef2f8;color:var(--navy);padding:12px 10px}
+.store-app #inventoryTable td{padding:16px 10px}
+.store-app .stock-link{background:#eaf0f9;color:var(--navy);border-radius:7px}
+.store-app .action-buttons .secondary{border-color:var(--line);color:var(--navy)}
+.store-app .store-disclosure{border-color:var(--line);border-radius:10px;padding:0 16px}
+.store-app .store-disclosure>summary{margin:0 -16px;padding:16px;background:var(--navy);color:#fff;border-radius:9px;font-size:16px}
+.store-app .store-disclosure>summary small{color:#e0e6f4}
+.store-app .store-disclosure[open]>summary{border-radius:9px 9px 0 0}
+.store-app .store-disclosure[open]{padding-bottom:20px}
+.store-app .account-pagination,.store-app .accounts-panel{border-color:var(--line)}
+.store-app .store-feedback{border-color:var(--line);border-left-color:var(--navy);border-radius:8px}
+@media(max-width:1000px){body.store-app .store-nav,body.store-app.dashboard-ready .store-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.store-app #overview,.store-app #stock-section,.store-app #activity-section,.store-app #accounts-section{scroll-margin-top:124px}}
+@media(max-width:700px){body.store-app main,body.store-app.dashboard-ready main{padding:16px 12px 32px}body.store-app header,body.store-app.dashboard-ready header{padding:12px 16px}.store-app .store-title{min-width:0}.store-app .store-title h1{font-size:27px}.store-app .store-title .overview-emblem{width:46px;height:46px}.store-app .store-title{gap:12px}.store-app .store-intro .intro-actions{width:100%;max-width:none}.store-app .store-title p{font-size:12px;line-height:1.6}body.store-app .store-nav a{font-size:11px;gap:5px;padding:8px 5px}body.store-app .store-nav a .icon{display:none}body.store-app:not(.is-admin) .store-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.store-app .stats .kpi-card{padding:12px;min-height:116px}.store-app .inventory-panel{padding:0 12px 16px}.store-app .inventory-panel>.toolbar{margin-inline:-12px;padding:12px}.store-app .inventory-heading{flex-wrap:wrap}.store-app .inventory-heading h2{font-size:18px}.store-app #inventoryTable td{padding:0}.store-app #inventoryTable tr{border-color:var(--line);border-radius:9px}.store-app .location-overview{grid-template-columns:1fr}.store-app .store-search{padding:12px}.store-app .search-caption label{font-size:15px}.public-inventory .fleet-intro{padding:12px 0 20px}.public-inventory .fleet-intro h1{font-size:30px}}
+@media print{body.store-app .store-nav{display:none!important}.store-app .inventory-panel>.toolbar{background:#fff;color:#182456}.store-app .inventory-heading h2{color:#182456}}

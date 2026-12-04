@@ -1,6 +1,7 @@
 import {locationCounts} from './locations.js';
 import {groupReferences} from './references.js';
 import {fields} from './patrimoine.js';
+const alphabetical=new Intl.Collator('fr',{sensitivity:'base',numeric:true});
 const normalized=value=>String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').trim();
 export function todayInParis(date=new Date()) {
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).map(p=>[p.type,p.value]));
@@ -21,7 +22,7 @@ export function buildDashboard(items,categories=[],deviceFacts=[],filters={},tod
   const availableStock=item.trackingMode==='individual'?deviceFacts.filter(d=>d.asset_id===item.id && !d.retired_at && (d.physical_location || 'UNSET')===filters.location && d.status==='available').length:stock;
   return {...item,stock,availableStock,totalStock:item.stock};
  }).filter(item=>item.stock>0);
- const references=groupReferences(matching).filter(r=>!filters.onlyAlerts || r.availableStock<=r.minimum);
+ const references=groupReferences(matching).filter(r=>!filters.onlyAlerts || r.availableStock<=r.minimum).sort((a,b)=>alphabetical.compare(a.name.trim(),b.name.trim())||alphabetical.compare(a.reference||'',b.reference||'')||alphabetical.compare(String(a.id),String(b.id)));
  const selected=references.flatMap(r=>r.members);
  const selectedIds=new Set(selected.filter(i=>i.trackingMode==='individual').map(i=>i.id));
  const devices=deviceFacts.filter(d=>selectedIds.has(d.asset_id) && !d.retired_at && (!filters.location || (d.physical_location || 'UNSET')===filters.location));

@@ -41,8 +41,15 @@ Utiliser cette skill pour une modification visuelle ou ergonomique de l’applic
 ## Vue magasin
 
 - Styles privés dans `src/store.css` ; ne pas répercuter la densité du tableau sur les formulaires publics.
-- Recherches rapide et principale synchronisées, une seule sélection pour lignes, compteurs et graphiques. Les mots se combinent sans imposer leur ordre.
+- Une seule recherche au-dessus de la liste du magasin, une sélection commune pour lignes, compteurs et graphiques. Les mots se combinent sans imposer leur ordre.
 - L’affichage progressif du tableau ne limite jamais le périmètre des indicateurs. Le compteur précise lignes affichées et total filtré.
 - Les actions de lecture restent accessibles aux lecteurs ; correction et retrait restent administrateurs. Conserver le motif et la confirmation du retrait du catalogue.
 - Distinguer une disponibilité exacte de 100 % d’un arrondi ; conserver les quantités disponibles visibles.
 - Analyses et historiques repliables, avec accès par la navigation ; messages d’opération visibles même lorsqu’on travaille en bas de page.
+
+## Inspiration Guides AP ENSOSP
+
+- Fond gris très clair, marine `#182456`, panneaux blancs bordés et rayons de 8 à 12 px. Navigation horizontale avec sélection marine, en-têtes de section en bandeau marine.
+- Le magasin utilise une page centrée et une navigation horizontale, sans colonne latérale ni recherche supplémentaire en haut.
+- Trier les références du magasin avec une collation française, insensible à la casse/aux accents et avec ordre numérique naturel, avant l’affichage progressif.
+- Les couleurs spécifiques des centres et le reçu vert priment sur les styles généraux. Le signalement public conserve une action rouge explicite.

@@ -46,7 +46,7 @@ function readonlyForm(form,readonly){
 }
 
 function clearInventory() {
- stockLimit=25;$('search').value='';$('quickSearch').value='';for(const id of ['categoryFilter','locationFilter','modeFilter'])$(id).value='';$('onlyAlerts').checked=false;
+ stockLimit=25;$('search').value='';for(const id of ['categoryFilter','locationFilter','modeFilter'])$(id).value='';$('onlyAlerts').checked=false;
  revision++;accountsRevision++;$('accountsList').replaceChildren();document.body.classList.remove('dashboard-ready'); state={items:[],history:[]}; render();
  $('workspace').hidden=true; $('loginPanel').hidden=false;
  $('itemDialog').close(); $('categoryDialog').close(); $('stockActionDialog').close(); $('trackingDialog').close();$('deviceDialog').close();$('locationDialog').close();
@@ -135,8 +135,6 @@ function renderDashboard(data,filters){
  $('warrantyDetail').textContent=`${data.expired} expirées · ${data.expiring} sous 90 jours`;
  $('alertsDetail').textContent=`${data.empty} référence(s) sans stock disponible`;
  $('scopeCount').textContent=`${number.format(data.references.length)} référence(s) sur ${number.format(data.globalReferences)}`;
- if($('quickSearch').value!==filters.search)$('quickSearch').value=filters.search;
- $('quickSearchCount').textContent=`${number.format(data.references.length)} référence(s) dans la sélection`;
  $('resultCount').textContent=`${number.format(data.references.length)} résultat(s)`;
  $('classificationWarnings').textContent=data.unclassified?`${data.unclassified} référence(s) à classer dans une catégorie.`:'';
  const chips=[];
@@ -561,6 +559,3 @@ for(const button of document.querySelectorAll('[data-stock-location]'))button.on
 const syncStoreFeedback=()=>{$('storeFeedback').hidden=!$('notice').textContent;};
 new MutationObserver(syncStoreFeedback).observe($('notice'),{childList:true,subtree:true,characterData:true});
 $('dismissNotice').onclick=()=>{$('notice').textContent='';};syncStoreFeedback();
-
-$('quickSearch').oninput=()=>{$('search').value=$('quickSearch').value;filterStock();};
-$('quickSearchForm').onsubmit=event=>{event.preventDefault();location.hash='stock-section';$('search').focus({preventScroll:true});$('stock-section').scrollIntoView({block:'start'});};
