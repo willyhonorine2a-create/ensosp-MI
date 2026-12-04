@@ -37,3 +37,12 @@ Utiliser cette skill pour une modification visuelle ou ergonomique de l’applic
 - Contrôler les contrastes et les erreurs détectables par axe-core. Relire au moins une capture mobile et une capture bureau.
 - Documenter les limites : simulation, écrans réellement testés, accès administrateur réel et Safari/lecteurs d’écran si non vérifiés.
 - Livrer sur develop selon AGENTS.md ; ne pas annoncer un déploiement ou une conformité complète à partir d’un build local.
+
+## Vue magasin
+
+- Styles privés dans `src/store.css` ; ne pas répercuter la densité du tableau sur les formulaires publics.
+- Recherches rapide et principale synchronisées, une seule sélection pour lignes, compteurs et graphiques. Les mots se combinent sans imposer leur ordre.
+- L’affichage progressif du tableau ne limite jamais le périmètre des indicateurs. Le compteur précise lignes affichées et total filtré.
+- Les actions de lecture restent accessibles aux lecteurs ; correction et retrait restent administrateurs. Conserver le motif et la confirmation du retrait du catalogue.
+- Distinguer une disponibilité exacte de 100 % d’un arrondi ; conserver les quantités disponibles visibles.
+- Analyses et historiques repliables, avec accès par la navigation ; messages d’opération visibles même lorsqu’on travaille en bas de page.

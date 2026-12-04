@@ -8,12 +8,13 @@ export function todayInParis(date=new Date()) {
 }
 export function buildDashboard(items,categories=[],deviceFacts=[],filters={},today=todayInParis()) {
  const catalog=new Map(categories.map(c=>[c.code,c.label]));
- const query=normalized(filters.search);
+ const terms=normalized(filters.search).split(/\s+/).filter(Boolean);
  let matching=items.filter(item=>{
   if(filters.category && item.category!==filters.category)return false;
   if(filters.service && item.service!==filters.service)return false;
   if(filters.mode && (item.trackingMode || 'quantity')!==filters.mode)return false;
-  return !query || normalized([item.name,item.reference,item.category,catalog.get(item.category),item.location,...fields.map(([key])=>item[key])].join(' ')).includes(query);
+  const searchable=normalized([item.name,item.reference,item.category,catalog.get(item.category),item.location,...fields.map(([key])=>item[key])].join(' '));
+  return terms.every(term=>searchable.includes(term));
  });
  if(filters.location)matching=matching.map(item=>{
   const stock=locationCounts(item)[filters.location] || 0;

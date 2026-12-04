@@ -44,3 +44,10 @@ test('les calculs de date utilisent le jour de Paris, indépendamment du fuseau 
  assert.equal(todayInParis(new Date('2026-10-28T23:30:00Z')),'2026-10-29');
  assert.equal(todayInParis(new Date('2026-07-01T22:30:00Z')),'2026-07-02');
 });
+test('la recherche combine plusieurs mots dans un ordre libre, sans accents, sans modifier les totaux de la sélection',()=>{
+ const result=dashboard({search:'ANTARI fumee'});
+ assert.equal(result.references.length,1);assert.equal(result.units,3);assert.equal(result.available,2);
+ assert.equal(dashboard({search:'  FLIR   camera  '}).references.length,1);
+ assert.equal(dashboard({search:'antari camera'}).references.length,0);
+ const byCode=dashboard({search:'T45 tuyau'});assert.equal(byCode.units,15);assert.equal(byCode.references.length,1);
+});
