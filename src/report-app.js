@@ -5,7 +5,7 @@ import {kinds,validateSubmission} from '../supabase/functions/_shared/report-mod
 import {illustrationFor} from './report-illustrations.js';
 import {reportMaterials} from './report-materials.js';
 const $=id=>document.getElementById(id),make=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
-let fleet=null,illustrations={},sending=false,completed=false;
+let fleet=null,illustrations={},sending=false,completed=false,selectedCenter='',selectedVehicle='';
 const requestId=crypto.randomUUID();let materialFields=null,materials=[];
 const vehicle=()=>fleet?.vehicles.find(v=>v.id===$('reportVehicle').value);
 const sheet=()=>fleet?.sheets.find(s=>s.id===vehicle()?.sheetId);
@@ -26,8 +26,11 @@ function renderMaterial(){
  $('reportItems').append(fields,image,label('Description',description));
  materialFields={equipment,custom,kind,quantity,description};
 }
+function hasMaterialInput(){
+ return !!materialFields&&(!!materialFields.equipment.value||!!materialFields.custom.value.trim()||materialFields.kind.value!=='missing'||materialFields.quantity.value!=='1'||!!materialFields.description.value.trim());
+}
 function vehicleChanged(){
- const v=vehicle();colorCenterControl($('reportCenter'));if(v)centerLine($('reportVehicleInfo'),v.center,{before:`${v.name} · ${v.registration} · `});else $('reportVehicleInfo').replaceChildren();renderMaterial();
+ const v=vehicle();colorCenterControl($('reportCenter'));if(v)centerLine($('reportVehicleInfo'),v.center,{before:`${v.name} · ${v.registration} · `});else $('reportVehicleInfo').replaceChildren();renderMaterial();selectedCenter=$('reportCenter').value;selectedVehicle=$('reportVehicle').value;
 }
 function centerChanged(selected=''){
  const list=fleet.vehicles.filter(v=>v.center===$('reportCenter').value);$('reportVehicle').replaceChildren(new Option('Choisir un engin',''),...list.map(v=>new Option(`${v.name} — ${v.registration}`,v.id)));if(list.some(v=>v.id===selected))$('reportVehicle').value=selected;vehicleChanged();
@@ -36,8 +39,14 @@ async function load(){
  $('reloadFleet').hidden=true;
  try{fleet=await loadInventory();const images=await fetch('/signalement/illustrations.json');if(!images.ok)throw Error();illustrations=await images.json();const centers=[...new Set(fleet.vehicles.map(v=>v.center))].sort();$('reportCenter').replaceChildren(new Option('Choisir un centre',''),...centers.map(c=>new Option(c,c)));const v=fleet.vehicles.find(v=>v.id===new URLSearchParams(location.search).get('engin'));const initialCenter=new URLSearchParams(location.search).get('centre');if(v)$('reportCenter').value=v.center;else if(centers.includes(initialCenter))$('reportCenter').value=initialCenter;centerChanged(v?.id);$('reportForm').hidden=false;$('reportStatus').textContent='';$('sendReport').disabled=false;}catch{$('reportStatus').textContent='Impossible de charger le parc. Réessayez avant de remplir le formulaire.';$('reloadFleet').hidden=false;}
 }
-$('reportCenter').onchange=()=>{if(materialFields?.description.value&&!confirm('Changer de centre efface le matériel saisi. Continuer ?')){$('reportCenter').value=vehicle()?.center||'';return;}centerChanged();};
-let lastVehicle='';$('reportVehicle').addEventListener('focus',()=>{lastVehicle=$('reportVehicle').value;});$('reportVehicle').onchange=()=>{if(materialFields?.description.value&&!confirm('Changer d’engin efface le matériel saisi. Continuer ?')){$('reportVehicle').value=lastVehicle;return;}vehicleChanged();lastVehicle=$('reportVehicle').value;};
+$('reportCenter').onchange=()=>{
+ if(hasMaterialInput()&&!confirm('Changer de centre efface le matériel saisi. Continuer ?')){$('reportCenter').value=selectedCenter;colorCenterControl($('reportCenter'));return;}
+ centerChanged();
+};
+$('reportVehicle').onchange=()=>{
+ if(hasMaterialInput()&&!confirm('Changer d’engin efface le matériel saisi. Continuer ?')){$('reportVehicle').value=selectedVehicle;return;}
+ vehicleChanged();
+};
 $('reloadFleet').onclick=load;
 $('reportForm').onsubmit=async event=>{
  event.preventDefault();if(sending||completed)return;const v=vehicle();if(!v){$('reportError').textContent='Choisissez un engin.';return;}sending=true;$('reportProgress').hidden=false;$('reportForm').inert=true;$('reportForm').setAttribute('aria-busy','true');$('sendReport').textContent='Envoi en cours…';$('sendReport').disabled=true;$('reportError').textContent='';
