@@ -188,3 +188,9 @@ select.cs-control[data-cs-center],input.cs-control[data-cs-center] {background:v
 .vehicle-content .sheet-link:hover {background:#dfe8ef;color:#172c43;}
 @media(max-width:600px){.fleet-intro-actions .report-cta,#reportSheet{width:100%;}.fleet-intro-actions{gap:10px;}.fleet-intro-actions p{font-size:11px;}}
 @media print {.fleet-intro-actions,.vehicle-report{display:none!important;}}
+
+/* Avoid automatic focus zoom on iPhone while keeping labels compact. */
+@media(max-width:700px){input:not([type=checkbox]),select,textarea{font-size:16px}}
+/* Secondary text must remain readable on both white and pale surfaces. */
+.result-count,#notice,.public-inventory .inventory-source,.public-inventory footer,.sheet-photos figcaption{color:var(--muted)}
+.vehicle-type{color:#60748b}

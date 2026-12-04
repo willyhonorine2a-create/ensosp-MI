@@ -5,7 +5,7 @@ import {kinds,validateSubmission} from '../supabase/functions/_shared/report-mod
 import {illustrationFor} from './report-illustrations.js';
 import {reportMaterials} from './report-materials.js';
 const $=id=>document.getElementById(id),make=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
-let fleet=null,illustrations={},sending=false;
+let fleet=null,illustrations={},sending=false,completed=false;
 const requestId=crypto.randomUUID();let materialFields=null,materials=[];
 const vehicle=()=>fleet?.vehicles.find(v=>v.id===$('reportVehicle').value);
 const sheet=()=>fleet?.sheets.find(s=>s.id===vehicle()?.sheetId);
@@ -40,15 +40,15 @@ $('reportCenter').onchange=()=>{if(materialFields?.description.value&&!confirm('
 let lastVehicle='';$('reportVehicle').addEventListener('focus',()=>{lastVehicle=$('reportVehicle').value;});$('reportVehicle').onchange=()=>{if(materialFields?.description.value&&!confirm('Changer d’engin efface le matériel saisi. Continuer ?')){$('reportVehicle').value=lastVehicle;return;}vehicleChanged();lastVehicle=$('reportVehicle').value;};
 $('reloadFleet').onclick=load;
 $('reportForm').onsubmit=async event=>{
- event.preventDefault();if(sending)return;const v=vehicle();if(!v){$('reportError').textContent='Choisissez un engin.';return;}sending=true;$('reportForm').inert=true;$('reportForm').setAttribute('aria-busy','true');$('sendReport').textContent='Envoi en cours…';$('sendReport').disabled=true;$('reportError').textContent='';
+ event.preventDefault();if(sending||completed)return;const v=vehicle();if(!v){$('reportError').textContent='Choisissez un engin.';return;}sending=true;$('reportProgress').hidden=false;$('reportForm').inert=true;$('reportForm').setAttribute('aria-busy','true');$('sendReport').textContent='Envoi en cours…';$('sendReport').disabled=true;$('reportError').textContent='';
  try{const payload=validateSubmission({requestId,vehicleId:v.id,revision:v.revision,name:$('reportName').value,contact:$('reportContact').value,consent:$('reportConsent').checked,website:$('reportWebsite').value,photos:[],items:[{
  ...((materials.find(m=>m.designation===materialFields.equipment.value))||{sectionId:null,section:'Non précisé'}),
  designation:materialFields.equipment.value==='__other'?materialFields.custom.value:materialFields.equipment.value,
  kind:materialFields.kind.value,quantity:Number(materialFields.quantity.value),description:materialFields.description.value
  }]});
  const response=await fetch(`${supabaseUrl}/functions/v1/inventory-report`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,consent:true}),signal:AbortSignal.timeout(45000)});const body=await response.json();if(!response.ok)throw Error(body.error||'Envoi non confirmé');
- $('reportForm').hidden=true;$('reportReceipt').hidden=false;centerLine($('receiptNumber'),v.center,{before:`Référence : SIG-${body.reference}. Centre : `,after:` · ${v.name}.`});$('reportReceipt').focus();
+ completed=true;$('reportForm').hidden=true;$('reportIntro').hidden=true;$('reportReceipt').hidden=false;centerLine($('receiptNumber'),v.center,{before:`Référence : SIG-${body.reference}. Centre : `,after:` · ${v.name}.`});$('receiptTitle').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
  }catch(error){$('reportError').textContent=error.name==='TimeoutError'?'Envoi non confirmé. Gardez le formulaire ouvert et réessayez pour éviter un doublon.':error.message||'Connexion interrompue : réessayez sans fermer le formulaire.';}
- finally{sending=false;$('reportForm').inert=false;$('reportForm').removeAttribute('aria-busy');$('sendReport').textContent='Envoyer le signalement';$('sendReport').disabled=false;}
+ finally{sending=false;$('reportProgress').hidden=true;$('reportForm').inert=false;$('reportForm').removeAttribute('aria-busy');$('sendReport').textContent='Envoyer le signalement';$('sendReport').disabled=completed;if(!completed){$('reportError').focus();$('reportError').scrollIntoView({block:'center',behavior:'instant'});}}
 };
 await load();
