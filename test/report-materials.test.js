@@ -9,6 +9,6 @@ test('liste par engin : doublons regroupés sans inventer de compartiment pour u
  assert.deepEqual(reportMaterials(null),[]);
 });
 test('formulaire simplifié : une seule ligne et aucune photo restent compatibles avec la fonction existante',()=>{
- const payload=validateSubmission({requestId:'00000000-0000-4000-8000-000000000001',vehicleId:'fpt-18',revision:1,consent:true,photos:[],items:[{sectionId:null,section:'Non précisé',designation:'Autre matériel',kind:'broken',quantity:1,description:'Matériel cassé pendant utilisation.'}]});
+ const payload=validateSubmission({requestId:'00000000-0000-4000-8000-000000000001',vehicleId:'fpt-18',revision:1,consent:true,name:'Personne de test',photos:[],items:[{sectionId:null,section:'Non précisé',designation:'Autre matériel',kind:'broken',quantity:1,description:'Matériel cassé pendant utilisation.'}]});
  assert.equal(payload.items.length,1);assert.deepEqual(payload.photos,[]);assert.equal(payload.items[0].sectionId,null);
 });

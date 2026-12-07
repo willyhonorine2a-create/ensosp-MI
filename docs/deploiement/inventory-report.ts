@@ -15,6 +15,8 @@ var clean = (value, max, required = false) => {
 };
 function validateSubmission(input) {
   if (!input || typeof input !== "object" || input.website) throw Error("Envoi invalide");
+  const name = clean(input.name ?? "", 80);
+  if (!name) throw Error("Indiquez votre nom pour envoyer le signalement.");
   if (!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(input.requestId)) throw Error("Identifiant invalide");
   if (!Number.isSafeInteger(input.revision) || input.revision < 1) throw Error("Rechargez la fiche de l\u2019engin");
   if (input.consent !== true) throw Error("Veuillez accepter la transmission du signalement");
@@ -26,7 +28,7 @@ function validateSubmission(input) {
     return { sectionId: item.sectionId === null ? null : clean(item.sectionId, 100, true), section: clean(item.section, 120, true), designation: clean(item.designation, 200, true), kind: item.kind, quantity: item.quantity, description };
   });
   if (!Array.isArray(input.photos) || input.photos.length > 3) throw Error("Trois photos maximum");
-  return { requestId: input.requestId, vehicleId: clean(input.vehicleId, 100, true), revision: input.revision, name: clean(input.name || "", 80), contact: clean(input.contact || "", 160), items, photos: input.photos.map((photo) => ({ type: clean(photo.type, 30, true), data: clean(photo.data, 2796204, true) })) };
+  return { requestId: input.requestId, vehicleId: clean(input.vehicleId, 100, true), revision: input.revision, name, contact: clean(input.contact || "", 160), items, photos: input.photos.map((photo) => ({ type: clean(photo.type, 30, true), data: clean(photo.data, 2796204, true) })) };
 }
 function decodePhoto(photo) {
   if (!["image/jpeg", "image/png", "image/webp"].includes(photo.type) || !/^[A-Za-z0-9+/]+={0,2}$/.test(photo.data)) throw Error("Photo JPEG, PNG ou WebP requise");

@@ -216,3 +216,9 @@ Une panne du fournisseur laisse le travail en attente ou en échec dans le suivi
 Installer ensuite le planificateur 027 pour la reprise automatique de ces cas.
 Sans planificateur, une nouvelle tentative du même formulaire peut réveiller son
 mail, mais ne constitue pas un mécanisme général de reprise automatique.
+
+## Nom obligatoire — 7 décembre 2026
+
+Le formulaire et la validation partagée exigent désormais un nom non vide (80 caractères maximum). Un nom composé uniquement d’espaces est refusé ; les espaces de début et de fin sont supprimés. Le contact reste facultatif. Les anciens signalements sont conservés sans modification.
+
+Pour activer la validation serveur : dans Supabase → Edge Functions → `inventory-report` → Code, remplacer `index.ts` par tout le contenu de `docs/deploiement/inventory-report.ts`, puis utiliser **Deploy updates**. Ce fichier est du TypeScript à coller dans l’éditeur de fonction, pas dans SQL Editor. Les secrets, `report-notifications`, le relais Gmail et la base n’ont pas à changer. Le déploiement Vercel du frontal est également nécessaire pour afficher le champ obligatoire.

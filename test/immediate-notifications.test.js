@@ -5,7 +5,7 @@ import {PGlite} from '@electric-sql/pglite';
 import {createSubmitHandler,createImmediateNotifier,claimReportMail,sha256} from '../supabase/functions/_shared/report-handlers.js';
 import {validateSubmission} from '../supabase/functions/_shared/report-model.js';
 const requestId='00000000-0000-4000-8000-000000000001';
-const payload=()=>({requestId,vehicleId:'fpt-18',revision:1,consent:true,name:'',contact:'',photos:[],items:[{sectionId:null,section:'Non précisé',designation:'Lampe',kind:'missing',quantity:1,description:'Lampe absente de son support.'}]});
+const payload=()=>({requestId,vehicleId:'fpt-18',revision:1,consent:true,name:'Personne de test',contact:'',photos:[],items:[{sectionId:null,section:'Non précisé',designation:'Lampe',kind:'missing',quantity:1,description:'Lampe absente de son support.'}]});
 const origin='https://example.test';
 const env=key=>({REPORT_ALLOWED_ORIGINS:origin,REPORT_RATE_SECRET:'test-rate',REPORT_EMAIL_ENABLED:'true',REPORT_WORKER_SECRET:'test-worker',REPORT_MAIL_PROVIDER:'gmail',GMAIL_WEBAPP_URL:'https://script.google.com/macros/s/TEST/exec',GMAIL_WEBAPP_SECRET:'fake-test-secret-'.repeat(4),PUBLIC_APP_URL:origin})[key];
 const post=input=>new Request('https://function.example.test',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify(input)});

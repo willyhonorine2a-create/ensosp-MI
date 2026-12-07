@@ -7,6 +7,10 @@ import {createSubmitHandler,createMailHandler,sha256} from '../supabase/function
 const requestId='00000000-0000-4000-8000-000000000001';
 const item={sectionId:'a-10',section:'CABINE AVANT',designation:'Lampe sur chargeur',kind:'missing',quantity:1,description:'La lampe est absente de son support.'};
 const input=()=>({requestId,vehicleId:'fpt-18',revision:1,consent:true,name:'Personne',contact:'contact@example.test',items:[{...item}],photos:[]});
+test('signalements : nom obligatoire et non vide, contact toujours facultatif',()=>{
+ for(const name of [undefined,null,'','   ','\t\n',42,'a'.repeat(81)])assert.throws(()=>validateSubmission({...input(),name}));
+ const result=validateSubmission({...input(),name:'  Émilie Martin  ',contact:''});assert.equal(result.name,'Émilie Martin');assert.equal(result.contact,'');
+});
 test('signalements : validation partagée, photos contrôlées et mail texte à destinataire fixe',()=>{
  const payload=validateSubmission(input());assert.equal(payload.items[0].quantity,1);
  for(const patch of [{items:[]},{consent:false},{revision:0},{items:[{...item,quantity:-1}]},{items:[{...item,kind:'__proto__'}]}])assert.throws(()=>validateSubmission({...input(),...patch}));
@@ -61,6 +65,8 @@ const post=(body,requestOrigin=origin)=>new Request('https://function.example.te
 test('fonction publique sans CAPTCHA : origine, piège robot, quota, panne et rejeu sans doublon',async()=>{
  const db=mockDB();const handler=createSubmitHandler({db,env:environment});
  assert.equal((await handler(post(input(),'https://intrus.test'))).status,403);
+ for(const name of [undefined,'','   ']){const rejected=await handler(post({...input(),name}));assert.equal(rejected.status,400);assert.match((await rejected.json()).error,/nom/);}
+ assert.equal(db.calls.length,0);assert.equal(db.saved.length,0);
  assert.equal((await handler(post({...input(),website:'robot.example'}))).status,400);assert.equal(db.saved.length,0);
  const result=await handler(post(input()));assert.equal(result.status,200);assert.equal((await result.json()).reference,42);assert.equal(db.saved.length,1);assert.equal(db.saved[0].p_vehicle_id,'fpt-18');
  db.existing={reference:42,submission_hash:await sha256(JSON.stringify(validateSubmission(input())))};const repeated=await handler(post(input()));assert.equal(repeated.status,200);assert.equal(db.saved.length,1);db.existing=null;
